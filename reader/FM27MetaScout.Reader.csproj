@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    FM27 MetaScout Reader: a standalone, read-only process for Football Manager 27.
+    No injection and no DLL in the game folder; fm.exe is opened with PROCESS_VM_READ only.
+
+    Build with the local SDK:
+      dotnet build reader\FM27MetaScout.Reader.csproj -c Release
+      dotnet publish reader\FM27MetaScout.Reader.csproj -c Release -o reader\dist
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <AssemblyName>FM27MetaScout.Reader</AssemblyName>
+    <RootNamespace>FM27MetaScout.ReaderApp</RootNamespace>
+    <Version>2.0.0</Version>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Product>FM27 MetaScout</Product>
+    <Company>FM27 MetaScout</Company>
+    <Description>FM27 MetaScout standalone read-only memory reader for Football Manager 27</Description>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+    <DebugType>none</DebugType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishDir>$(MSBuildThisFileDirectory)dist\</PublishDir>
+    <!-- Keep ad-hoc local publish outputs out of the source glob. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/obj-club-debug/**;**/reader/obj-club-debug/**;**/bin-club-debug/**;**/reader/bin-club-debug/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="**/obj-club-debug/**/*.cs;**/bin-club-debug/**/*.cs" />
+  </ItemGroup>
+
+</Project>

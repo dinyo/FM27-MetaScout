@@ -1,0 +1,433 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #111315;
+  --color-panel: #191c1e;
+  --color-line: #2c3234;
+  --color-accent: #82bc8d;
+  --color-gold: #d6b56a;
+  --color-sky-300: #a6d5ae;
+  --color-sky-400: #91c99b;
+  --color-sky-500: #82bc8d;
+  --color-violet-500: #82bc8d;
+  --color-violet-600: #6fa879;
+  --color-slate-100: #e7e9e6;
+  --color-slate-200: #d6dcd7;
+  --color-slate-300: #bec8bf;
+  --color-slate-400: #9aa39d;
+  --color-slate-500: #77827b;
+  --color-slate-600: #5d6961;
+  --color-slate-700: #465049;
+  --color-slate-800: #2f3732;
+  --color-slate-900: #222725;
+  --color-slate-950: #171a18;
+  --font-weight-bold: 600;
+  --font-sans: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: var(--color-ink);
+  --panel: var(--color-panel);
+  --line: var(--color-line);
+  --text: #e7e9e6;
+  --muted: #9aa39d;
+  --accent: var(--color-accent);
+  --gold: var(--color-gold);
+  --app-font-size: 16px;
+  --app-font-scale: 1;
+}
+
+/* Percentile colours for CA, PA, Meta and PA Meta. Ranking is calculated
+   against the complete player or staff dataset, not the filtered rows. */
+.metric-rank-top-5 {
+  color: #86efac !important;
+  font-weight: 700 !important;
+}
+.metric-rank-top-10 {
+  color: #22c55e !important;
+  font-weight: 700 !important;
+}
+.metric-rank-top-20 { color: #15803d !important; }
+.metric-rank-top-30 { color: #fde047 !important; }
+.metric-rank-top-40 { color: #ca8a04 !important; }
+.metric-rank-top-50 { color: #f8fafc !important; }
+.metric-rank-bottom { color: #94a3b8 !important; }
+
+/* Football Manager's familiar ability scale: poor, low, average, good,
+   excellent. Keep these classes shared by player and staff attribute cards. */
+.ability-color-poor { color: #f87171 !important; }
+.ability-color-low { color: #fb923c !important; }
+.ability-color-average { color: #facc15 !important; }
+.ability-color-good { color: #86efac !important; }
+.ability-color-excellent { color: #22c55e !important; }
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  font-size: var(--app-font-size);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#app {
+  isolation: isolate;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Keep interface labels readable and sentence-case. Codes rendered in data
+   visualisations still use their own explicit casing. */
+.uppercase {
+  text-transform: none;
+}
+
+.tracking-wide,
+.tracking-wider {
+  letter-spacing: normal;
+}
+
+/* Keep Tailwind's fixed-pixel text utilities responsive to the font setting. */
+[class~="text-[9px]"] { font-size: calc(9px * var(--app-font-scale)); }
+[class~="text-[10px]"] { font-size: calc(10px * var(--app-font-scale)); }
+[class~="text-[11px]"] { font-size: calc(11px * var(--app-font-scale)); }
+[class~="text-[12px]"] { font-size: calc(12px * var(--app-font-scale)); }
+[class~="text-[13px]"] { font-size: calc(13px * var(--app-font-scale)); }
+[class~="text-[14px]"] { font-size: calc(14px * var(--app-font-scale)); }
+[class~="text-[15px]"] { font-size: calc(15px * var(--app-font-scale)); }
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a4240;
+  border-radius: 6px;
+}
+
+/* Best XI comparison layout: keep both scoring modes visible like the
+   reference app instead of hiding one behind tabs. */
+.bestxi-page {
+  min-width: 0;
+}
+
+.bestxi-header {
+  min-height: 36px;
+}
+
+.custom-tactic-pitch {
+  box-sizing: border-box;
+}
+
+.tactic-position-box {
+  min-height: 42px;
+  padding: 5px 3px;
+  color: #dbeafe;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.1;
+  border: 2px dashed #475569;
+  border-radius: 8px;
+  background: rgb(15 23 42 / 35%);
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.tactic-position-box:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.tactic-position-selected {
+  color: #fff;
+  border-style: solid;
+  border-color: #a6d5ae;
+  background: #4d8359;
+  box-shadow: none;
+}
+
+.tactic-position-empty {
+  color: #94a3b8;
+}
+
+.tactic-position-placeholder {
+  min-height: 42px;
+}
+
+.bestxi-prof-filter {
+  padding: 5px 9px;
+  font-weight: 600;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 5px;
+}
+
+.bestxi-prof-filter input {
+  font: inherit;
+}
+
+.bestxi-team-bar {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.bestxi-team-bar .team-group-filters {
+  gap: 8px;
+}
+
+.bestxi-team-bar .team-group-filters-label {
+  margin-right: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bestxi-team-bar .team-group-filters label {
+  padding: 5px 9px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 5px;
+}
+
+.bestxi-team-bar .team-group-filters label:hover {
+  border-color: #64748b;
+}
+
+.bestxi-comparison {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 9px;
+  min-width: 1120px;
+}
+
+.bestxi-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  height: clamp(500px, calc(100vh - 285px), 650px);
+  overflow: hidden;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.bestxi-visual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 9px 9px;
+}
+
+.bestxi-card-title {
+  flex: 0 0 auto;
+  margin: 0 -9px;
+  padding: 10px 11px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.bestxi-visual-card .bestxi-pitch {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.bestxi-visual-card .pitch-title {
+  top: 8px;
+  left: 50%;
+  max-width: calc(100% - 20px);
+  padding: 4px 9px;
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: none;
+  white-space: nowrap;
+  background: rgb(25 28 30 / 94%);
+  border: 1px solid rgb(154 163 157 / 24%);
+  border-radius: 5px;
+  transform: translateX(-50%);
+}
+
+.bestxi-pitch .pitch-player-name {
+  margin-top: 2px;
+  padding: 2px 4px;
+  font-weight: 700;
+  background: rgb(15 23 42 / 92%);
+  border-radius: 3px;
+}
+
+.bestxi-pitch .pitch-player-role {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bestxi-pitch .pitch-ignore {
+  position: static;
+  align-self: center;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  padding: 0;
+  color: #fff;
+  font-size: 10px;
+  line-height: 14px;
+  background: rgb(220 38 38 / 90%);
+  border: 0;
+}
+
+.bestxi-average {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 33px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  color: #94a3b8;
+  font-size: 10px;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 7px;
+}
+
+.bestxi-average strong {
+  color: #34d399;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bestxi-remaining-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.bestxi-remaining-card .remaining-players-header {
+  flex: 0 0 auto;
+  min-height: 41px;
+  padding: 10px;
+  color: var(--gold);
+  background: var(--panel);
+}
+
+.bestxi-remaining-card .remaining-players-header h3 {
+  font-size: 12px;
+}
+
+.bestxi-remaining-card > .grid {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  grid-template-columns: minmax(0, 1fr) 54px 60px 20px;
+}
+
+.bestxi-remaining-card .remaining-players-list {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.bestxi-remaining-card .remaining-position-group {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bestxi-remaining-card .remaining-position-heading {
+  margin: 0;
+  padding: 7px 10px;
+  background: #222729;
+}
+
+.bestxi-remaining-card .remaining-player-row {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-bottom: 1px solid rgb(51 65 85 / 55%);
+  border-radius: 0;
+}
+
+.bestxi-remaining-card .remaining-player-row > button:first-child {
+  font-weight: 600;
+}
+
+.bestxi-unavailable {
+  padding: 10px 13px;
+  background: #221c1e;
+  border: 1px solid #991b1b;
+  border-radius: 8px;
+}
+
+.bestxi-unavailable-title {
+  margin-bottom: 0;
+  color: #fca5a5;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.bestxi-unavailable-player {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  background: var(--bg);
+  border: 1px solid #7f1d1d;
+  border-radius: 5px;
+}
+
+.bestxi-restore {
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  padding: 0;
+  color: #4ade80;
+  font-size: 11px;
+  line-height: 1;
+  background: rgb(74 222 128 / 20%);
+  border: 1px solid #4ade80;
+  border-radius: 3px;
+}
+
+@media (max-height: 760px) {
+  .bestxi-panel {
+    height: 470px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bestxi-comparison {
+    gap: 7px;
+  }
+
+  .bestxi-panel {
+    height: 500px;
+  }
+}

@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Build output (renderer, packaged app, reader binary)
+dist/
+dist-app/
+release/
+out/
+builder-debug.yml
+builder-effective-config.yaml
+*.log
+*.tsbuildinfo
+
+# Reader build artifacts
+reader/bin/
+reader/obj/
+reader/dist/
+
+# Editor and OS files
+.vscode/
+.idea/
+.fleet/
+.history/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test, coverage and tool caches
+coverage/
+.nyc_output/
+.vitest/
+.vite/
+.cache/
+playwright-report/
+test-results/
+
+# Local Electron/runtime files
+*.local
+*.local.*
+electron/data/
+electron/*.json
+*.dmp
+*.dump
+*.snap
+*.tmp
+*.temp
+
+# Local material kept out of source control
+refs/
+scratchpad/
+private/
+.openchamber/
+.opencode-dotnet-sdk/
